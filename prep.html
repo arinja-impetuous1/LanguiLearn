@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VidhyaPath — Multilingual Learning Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --pink: #f4b8c8;
+    --pink-light: #fce4ec;
+    --pink-deep: #e8879e;
+    --olive: #7a8c5e;
+    --olive-light: #a8b87a;
+    --olive-dark: #4a5c35;
+    --peach: #f5c9a0;
+    --peach-light: #fde8d0;
+    --peach-deep: #e8a870;
+    --cream: #fdf6f0;
+    --text-dark: #2c2416;
+    --text-mid: #5a4a3a;
+    --text-light: #8a7a6a;
+    --white: #ffffff;
+    --shadow: 0 8px 32px rgba(122,140,94,0.15);
+    --shadow-lg: 0 20px 60px rgba(122,140,94,0.2);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── DECORATIVE BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--pink-light) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, var(--peach-light) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(253,246,240,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 2px solid var(--pink);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem; font-weight: 900;
+    color: var(--olive-dark);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--pink-deep); }
+  .lang-toggle {
+    display: flex; gap: 8px;
+  }
+  .lang-btn {
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 2px solid var(--olive);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    cursor: pointer;
+    color: var(--olive-dark);
+    transition: all 0.2s;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    background: var(--olive);
+    color: var(--white);
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; animation: fadeSlide 0.45s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HERO / WELCOME ── */
+  #screen-welcome {
+    min-height: calc(100vh - 68px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 60px 20px;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    background: var(--pink);
+    color: var(--olive-dark);
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 8px 20px; border-radius: 50px;
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900; text-align: center;
+    color: var(--olive-dark);
+    line-height: 1.1;
+    max-width: 700px;
+    margin-bottom: 20px;
+  }
+  .hero-title em { color: var(--pink-deep); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--text-mid);
+    text-align: center; max-width: 520px;
+    line-height: 1.7; margin-bottom: 50px;
+  }
+  .hero-cards {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    justify-content: center; margin-bottom: 50px;
+  }
+  .hero-card {
+    background: var(--white);
+    border: 2px solid var(--peach);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    text-align: center; min-width: 160px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .hero-card .icon { font-size: 2rem; margin-bottom: 10px; }
+  .hero-card .label { font-size: 0.88rem; font-weight: 600; color: var(--text-mid); }
+  .cta-btn {
+    background: linear-gradient(135deg, var(--olive) 0%, var(--olive-dark) 100%);
+    color: var(--white);
+    padding: 16px 44px;
+    border-radius: 50px;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    box-shadow: 0 6px 24px rgba(74,92,53,0.35);
+    transition: all 0.25s; letter-spacing: 0.3px;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(74,92,53,0.45); }
+
+  /* ── FORM SCREENS ── */
+  .form-container {
+    max-width: 680px; margin: 0 auto;
+    padding: 50px 20px;
+    position: relative; z-index: 1;
+  }
+  .form-card {
+    background: var(--white);
+    border-radius: 28px;
+    padding: 44px 48px;
+    box-shadow: var(--shadow-lg);
+    border: 2px solid var(--pink-light);
+    position: relative; overflow: hidden;
+  }
+  .form-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--pink-deep), var(--peach-deep), var(--olive-light));
+  }
+  .step-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--peach-light);
+    color: var(--olive-dark);
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 7px 16px; border-radius: 50px;
+    margin-bottom: 18px;
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--olive-dark);
+    margin-bottom: 8px;
+  }
+  .form-subtitle { font-size: 0.92rem; color: var(--text-light); margin-bottom: 32px; }
+
+  /* ── INPUTS ── */
+  .field { margin-bottom: 22px; }
+  .field label {
+    display: block;
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 8px; letter-spacing: 0.2px;
+  }
+  .field select, .field input[type="url"], .field textarea {
+    width: 100%;
+    padding: 13px 18px;
+    border: 2px solid var(--peach);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    background: var(--cream);
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  .field select:focus, .field input:focus, .field textarea:focus {
+    border-color: var(--olive-light);
+    box-shadow: 0 0 0 4px rgba(122,140,94,0.12);
+    background: var(--white);
+  }
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾';
+    position: absolute; right: 16px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--olive); pointer-events: none; font-size: 1.1rem;
+  }
+
+  /* ── OPTION CARDS (radio) ── */
+  .option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .option-card {
+    border: 2px solid var(--peach);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 12px;
+    background: var(--cream);
+  }
+  .option-card:hover { border-color: var(--olive-light); background: var(--peach-light); }
+  .option-card.selected {
+    border-color: var(--olive);
+    background: linear-gradient(135deg, var(--peach-light), var(--pink-light));
+    box-shadow: 0 4px 16px rgba(122,140,94,0.15);
+  }
+  .option-card input[type="radio"] { display: none; }
+  .option-icon { font-size: 1.5rem; }
+  .option-label { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+  .option-sub { font-size: 0.75rem; color: var(--text-light); }
+
+  /* ── BTNs ── */
+  .btn-row { display: flex; gap: 12px; margin-top: 32px; }
+  .btn-primary {
+    flex: 1;
+    background: linear-gradient(135deg, var(--olive) 0%, var(--olive-dark) 100%);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(74,92,53,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74,92,53,0.4); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-mid);
+    padding: 14px 24px;
+    border-radius: 50px;
+    border: 2px solid var(--peach-deep);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--peach-light); }
+  .btn-pink {
+    background: linear-gradient(135deg, var(--pink-deep), #d4708c);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(228,135,158,0.35);
+  }
+  .btn-pink:hover { transform: translateY(-2px); }
+
+  /* ── QUIZ ── */
+  .quiz-progress {
+    display: flex; gap: 8px; margin-bottom: 30px;
+  }
+  .quiz-dot {
+    height: 8px; border-radius: 4px;
+    background: var(--peach); flex: 1;
+    transition: background 0.3s;
+  }
+  .quiz-dot.done { background: var(--olive); }
+  .quiz-dot.current { background: var(--pink-deep); }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--olive-dark);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .options-list { display: flex; flex-direction: column; gap: 12px; }
+  .quiz-option {
+    border: 2px solid var(--peach);
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    cursor: pointer;
+    font-size: 0.92rem; font-weight: 500;
+    color: var(--text-dark);
+    background: var(--cream);
+    transition: all 0.2s;
+    text-align: left;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .quiz-option:hover { border-color: var(--olive-light); background: var(--peach-light); }
+  .quiz-option.selected { border-color: var(--olive); background: linear-gradient(135deg, #e8f0d8, var(--peach-light)); }
+  .quiz-option.correct { border-color: #4caf50; background: #e8f5e9; }
+  .quiz-option.wrong { border-color: #e53935; background: #fce4e4; }
+  .opt-letter {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--peach); color: var(--olive-dark);
+    font-size: 0.85rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .quiz-option.selected .opt-letter { background: var(--olive); color: var(--white); }
+
+  /* ── RESULT ── */
+  .result-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(var(--olive) 0deg, var(--olive-light) 0deg, var(--peach) 360deg);
+    margin: 0 auto 30px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(122,140,94,0.25);
+  }
+  .result-circle .inner {
+    width: 110px; height: 110px;
+    border-radius: 50%; background: var(--white);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--olive-dark); line-height: 1;
+  }
+  .score-lbl { font-size: 0.72rem; color: var(--text-light); font-weight: 600; letter-spacing: 0.5px; }
+
+  .study-plan { margin-top: 28px; }
+  .plan-section {
+    background: linear-gradient(135deg, var(--peach-light), var(--pink-light));
+    border-left: 4px solid var(--olive);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .plan-section h4 { font-size: 0.88rem; font-weight: 700; color: var(--olive-dark); margin-bottom: 6px; }
+  .plan-section p { font-size: 0.86rem; color: var(--text-mid); line-height: 1.6; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .tag {
+    background: var(--olive); color: var(--white);
+    font-size: 0.74rem; font-weight: 600;
+    padding: 4px 12px; border-radius: 50px;
+  }
+  .tag.pink { background: var(--pink-deep); }
+  .tag.peach { background: var(--peach-deep); color: var(--text-dark); }
+
+  /* ── MULTILINGUAL TOOLS ── */
+  .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .tool-card {
+    background: var(--white);
+    border: 2px solid var(--peach);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tool-card:hover { border-color: var(--olive-light); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .tool-icon { font-size: 2rem; margin-bottom: 8px; }
+  .tool-name { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); }
+  .tool-desc { font-size: 0.75rem; color: var(--text-light); margin-top: 4px; }
+
+  .voice-btn {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-deep), #c0607a);
+    color: var(--white); font-size: 2rem;
+    border: none; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(228,135,158,0.45);
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    margin: 20px auto;
+  }
+  .voice-btn:hover { transform: scale(1.08); }
+  .voice-btn.listening {
+    animation: pulse-ring 1.2s infinite;
+    background: linear-gradient(135deg, #e53935, #c62828);
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(228,135,158,0.6); }
+    70% { box-shadow: 0 0 0 20px rgba(228,135,158,0); }
+    100% { box-shadow: 0 0 0 0 rgba(228,135,158,0); }
+  }
+
+  .ai-bubble {
+    background: linear-gradient(135deg, var(--peach-light), var(--pink-light));
+    border-radius: 0 var(--radius) var(--radius) var(--radius);
+    padding: 18px 22px;
+    margin: 16px 0;
+    border-left: 4px solid var(--pink-deep);
+    font-size: 0.92rem; color: var(--text-dark); line-height: 1.7;
+    position: relative;
+  }
+  .ai-bubble::before {
+    content: '✦ AI';
+    position: absolute; top: -12px; left: 0;
+    background: var(--pink-deep); color: var(--white);
+    font-size: 0.7rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 50px;
+  }
+
+  .loading-dots {
+    display: flex; gap: 6px; justify-content: center; padding: 10px;
+  }
+  .loading-dots span {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--olive);
+    animation: bounce 1.2s infinite;
+  }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ── NOTIFICATION ── */
+  .toast {
+    position: fixed; bottom: 30px; right: 30px;
+    background: var(--olive-dark); color: var(--white);
+    padding: 14px 24px; border-radius: 12px;
+    font-size: 0.88rem; font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    z-index: 9999;
+    animation: slideIn 0.3s ease;
+    display: none;
+  }
+  @keyframes slideIn {
+    from { transform: translateX(100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  /* Hindi font */
+  .hindi { font-family: 'Noto Sans Devanagari', 'DM Sans', sans-serif; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .form-card { padding: 30px 22px; }
+    .option-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: 1fr; }
+    nav { padding: 12px 20px; }
+    .btn-row { flex-direction: column; }
+  }
+
+  /* ── LOGIN/SIGNUP ── */
+  .auth-tabs {
+    display: flex; background: var(--peach-light);
+    border-radius: var(--radius-sm); padding: 4px; margin-bottom: 28px;
+  }
+  .auth-tab {
+    flex: 1; padding: 10px; text-align: center;
+    border-radius: 10px; cursor: pointer;
+    font-size: 0.9rem; font-weight: 600; color: var(--text-mid);
+    transition: all 0.2s;
+  }
+  .auth-tab.active {
+    background: var(--white); color: var(--olive-dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .auth-input {
+    width: 100%; padding: 13px 18px;
+    border: 2px solid var(--peach);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    background: var(--cream); color: var(--text-dark);
+    outline: none; margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .auth-input:focus { border-color: var(--olive-light); }
+
+  /* Progress bar at top */
+  .progress-bar {
+    display: flex; gap: 0;
+    margin-bottom: 28px;
+    border-radius: 50px; overflow: hidden;
+    background: var(--peach-light);
+    height: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--olive), var(--olive-light));
+    transition: width 0.5s ease;
+    border-radius: 50px;
+  }
+  .step-label { font-size: 0.78rem; color: var(--text-light); margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Vidhya<span>Path</span></div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">English</button>
+    <button class="lang-btn" onclick="setLang('hi')">हिन्दी</button>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 1: WELCOME
+═══════════════════════════════════ -->
+<div class="screen active" id="screen-welcome">
+  <div style="max-width:800px;margin:0 auto;padding:60px 20px;text-align:center;position:relative;z-index:1;">
+    <div class="hero-badge">🌸 Multilingual Learning Platform</div>
+    <h1 class="hero-title">Learn Without <em>Language</em> Barriers</h1>
+    <p class="hero-sub">Personalised quizzes, AI-powered study plans, and full Hindi/English support — built for every Indian student.</p>
+    <div class="hero-cards">
+      <div class="hero-card"><div class="icon">🎓</div><div class="label">Undergraduate</div></div>
+      <div class="hero-card"><div class="icon">📚</div><div class="label">Higher Secondary</div></div>
+      <div class="hero-card"><div class="icon">🔬</div><div class="label">Class 10</div></div>
+      <div class="hero-card"><div class="icon">🤖</div><div class="label">AI Study Plans</div></div>
+      <div class="hero-card"><div class="icon">🎤</div><div class="label">Voice Input</div></div>
+    </div>
+    <button class="cta-btn" onclick="goTo('screen-auth')">Start Learning →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 2: AUTH (Login / Sign-Up)
+═══════════════════════════════════ -->
+<div class="screen" id="screen-auth">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill">Step 1 of 5 · Get Started</div>
+      <h2 class="form-title" data-en="Welcome!" data-hi="स्वागत है!">Welcome!</h2>
+      <p class="form-subtitle" data-en="Sign in or create an account to begin your journey." data-hi="शुरू करने के लिए साइन इन या अकाउंट बनाएं।">Sign in or create an account to begin your journey.</p>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchTab('login')" data-en="Login" data-hi="लॉगिन">Login</div>
+        <div class="auth-tab" onclick="switchTab('signup')" data-en="Sign Up" data-hi="साइन अप">Sign Up</div>
+      </div>
+
+      <div id="login-form">
+        <input class="auth-input" type="email" placeholder="Email address" id="login-email"/>
+        <input class="auth-input" type="password" placeholder="Password" id="login-pass"/>
+        <button class="btn-primary" style="width:100%;border-radius:12px;" onclick="doAuth()">
+          <span data-en="Login →" data-hi="लॉगिन →">Login →</span>
+        </button>
+      </div>
+      <div id="signup-form" style="display:none;">
+        <input class="auth-input" type="text" placeholder="Full Name" id="signup-name"/>
+        <input class="auth-input" type="email" placeholder="Email address" id="signup-email"/>
+        <input class="auth-input" type="password" placeholder="Create Password" id="signup-pass"/>
+        <button class="btn-primary" style="width:100%;border-radius:12px;" onclick="doAuth()">
+          <span data-en="Create Account →" data-hi="अकाउंट बनाएं →">Create Account →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 3: CHOOSE LANGUAGE
+═══════════════════════════════════ -->
+<div class="screen" id="screen-language">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill">Step 2 of 5 · Language</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+      <h2 class="form-title" data-en="Choose Your Language" data-hi="भाषा चुनें">Choose Your Language</h2>
+      <p class="form-subtitle" data-en="All content, quizzes, and AI responses will use your chosen language." data-hi="सभी सामग्री, क्विज़ और AI उत्तर आपकी चुनी भाषा में होंगे।">All content, quizzes, and AI responses will use your chosen language.</p>
+      <div class="option-grid">
+        <label class="option-card" onclick="selectOption(this,'lang','en')">
+          <input type="radio" name="lang" value="en"/>
+          <div class="option-icon">🇬🇧</div>
+          <div><div class="option-label">English</div><div class="option-sub">All content in English</div></div>
+        </label>
+        <label class="option-card" onclick="selectOption(this,'lang','hi')">
+          <input type="radio" name="lang" value="hi"/>
+          <div class="option-icon">🇮🇳</div>
+          <div><div class="option-label hindi">हिन्दी</div><div class="option-sub hindi">सभी सामग्री हिंदी में</div></div>
+        </label>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goTo('screen-auth')">← Back</button>
+        <button class="btn-primary" onclick="confirmLang()">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 4: CHOOSE WHAT YOU ARE
+═══════════════════════════════════ -->
+<div class="screen" id="screen-category">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill">Step 3 of 5 · Your Level</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+      <h2 class="form-title" data-en="What describes you?" data-hi="आप क्या हैं?">What describes you?</h2>
+      <p class="form-subtitle" data-en="Choose your current education level to get personalised content." data-hi="व्यक्तिगत सामग्री पाने के लिए अपना स्तर चुनें।">Choose your current education level.</p>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <label class="option-card" style="flex-direction:row;align-items:center;" onclick="selectOption(this,'category','ug');showSubCat('ug')">
+          <input type="radio" name="category" value="ug"/>
+          <div class="option-icon">🎓</div>
+          <div><div class="option-label" data-en="Undergraduate" data-hi="स्नातक">Undergraduate</div><div class="option-sub">B.Tech CSE AI/ML · Cyber Security</div></div>
+        </label>
+        <label class="option-card" style="flex-direction:row;align-items:center;" onclick="selectOption(this,'category','hs');showSubCat('hs')">
+          <input type="radio" name="category" value="hs"/>
+          <div class="option-icon">📘</div>
+          <div><div class="option-label" data-en="Higher Secondary" data-hi="उच्च माध्यमिक">Higher Secondary</div><div class="option-sub">Class 11th or 12th</div></div>
+        </label>
+        <label class="option-card" style="flex-direction:row;align-items:center;" onclick="selectOption(this,'category','10');showSubCat('10')">
+          <input type="radio" name="category" value="10"/>
+          <div class="option-icon">🔬</div>
+          <div><div class="option-label" data-en="Class 10" data-hi="कक्षा 10">Class 10</div><div class="option-sub">Science (Physics / Biology)</div></div>
+        </label>
+      </div>
+
+      <!-- Dynamic sub-options -->
+      <div id="sub-ug" style="display:none;margin-top:20px;">
+        <div class="field">
+          <label data-en="Select your B.Tech branch:" data-hi="B.Tech शाखा चुनें:">Select your B.Tech branch:</label>
+          <div class="select-wrap">
+            <select id="sel-ug" onchange="state.stream=this.value">
+              <option value="">-- Choose --</option>
+              <option value="cse-aiml">B.Tech CSE (AI/ML)</option>
+              <option value="cyber">B.Tech Cyber Security</option>
+            </select>
+          </div>
+        </div>
+        <div id="sub-ug-course" style="display:none;" class="field">
+          <label data-en="Choose a course:" data-hi="कोर्स चुनें:">Choose a course:</label>
+          <div class="select-wrap">
+            <select id="sel-ug-course" onchange="state.chapter=this.value"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="sub-hs" style="display:none;margin-top:20px;">
+        <div class="field">
+          <label data-en="Select Class:" data-hi="कक्षा चुनें:">Select Class:</label>
+          <div class="select-wrap">
+            <select id="sel-hs-class" onchange="loadHSSubject(this.value)">
+              <option value="">-- Choose --</option>
+              <option value="11">11th</option>
+              <option value="12">12th</option>
+            </select>
+          </div>
+        </div>
+        <div id="sub-hs-sub" style="display:none;" class="field">
+          <label data-en="Subject:" data-hi="विषय:">Subject:</label>
+          <div class="select-wrap">
+            <select id="sel-hs-sub" onchange="loadHSChapter(this.value)">
+              <option value="">-- Choose --</option>
+              <option value="physics">Physics</option>
+              <option value="biology">Biology</option>
+            </select>
+          </div>
+        </div>
+        <div id="sub-hs-ch" style="display:none;" class="field">
+          <label data-en="Chapter:" data-hi="अध्याय:">Chapter:</label>
+          <div class="select-wrap">
+            <select id="sel-hs-ch" onchange="state.chapter=this.value"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="sub-10" style="display:none;margin-top:20px;">
+        <div class="field">
+          <label data-en="Choose subject area:" data-hi="विषय क्षेत्र चुनें:">Choose subject area:</label>
+          <div class="select-wrap">
+            <select id="sel-10-sub" onchange="load10Chapter(this.value)">
+              <option value="">-- Choose --</option>
+              <option value="physics">Physics</option>
+              <option value="biology">Biology</option>
+            </select>
+          </div>
+        </div>
+        <div id="sub-10-ch" style="display:none;" class="field">
+          <label data-en="Chapter:" data-hi="अध्याय:">Chapter:</label>
+          <div class="select-wrap">
+            <select id="sel-10-ch" onchange="state.chapter=this.value"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goTo('screen-language')">← Back</button>
+        <button class="btn-primary" onclick="goToQuiz()">Start Quiz →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 5: QUIZ
+═══════════════════════════════════ -->
+<div class="screen" id="screen-quiz">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill" id="quiz-step-label">Step 4 of 5 · Quiz</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+      <div class="quiz-progress" id="quiz-dots"></div>
+      <div id="quiz-body">
+        <!-- Injected by JS -->
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" id="quiz-prev-btn" onclick="quizPrev()" style="display:none;">← Prev</button>
+        <button class="btn-primary" id="quiz-next-btn" onclick="quizNext()">Next →</button>
+      </div>
+      <!-- Loading state -->
+      <div id="quiz-loading" style="display:none;text-align:center;padding:20px;">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+        <p style="font-size:0.85rem;color:var(--text-light);margin-top:8px;" data-en="Generating your quiz with AI..." data-hi="AI से क्विज़ बनाई जा रही है...">Generating your quiz with AI...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 6: RESULTS + STUDY PLAN
+═══════════════════════════════════ -->
+<div class="screen" id="screen-result">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill">Step 5 of 5 · Your Results</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+
+      <div id="result-circle-wrap">
+        <div class="result-circle" id="result-circle">
+          <div class="inner">
+            <div class="score-num" id="score-display">0/5</div>
+            <div class="score-lbl">SCORE</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="form-title" style="text-align:center;margin-bottom:6px;" id="result-title">Your Results</h2>
+      <p style="text-align:center;font-size:0.88rem;color:var(--text-light);margin-bottom:24px;" id="result-tagline"></p>
+
+      <div id="ai-study-plan">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+          <span style="font-size:1.1rem;">🤖</span>
+          <span style="font-size:0.85rem;font-weight:700;color:var(--olive-dark);" data-en="AI-Generated Study Plan" data-hi="AI द्वारा तैयार अध्ययन योजना">AI-Generated Study Plan</span>
+        </div>
+        <div id="plan-loading" class="loading-dots"><span></span><span></span><span></span></div>
+        <div id="plan-content" style="display:none;"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:24px;">
+        <button class="btn-secondary" onclick="goTo('screen-category')">Try Again</button>
+        <button class="btn-pink" onclick="goTo('screen-tools')">AI Tools 🎤</button>
+        <button class="btn-primary" onclick="goTo('screen-welcome')">Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 7: MULTILINGUAL AI TOOLS
+═══════════════════════════════════ -->
+<div class="screen" id="screen-tools">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="step-pill">🌐 Multilingual Tools</div>
+      <h2 class="form-title" data-en="AI Learning Assistant" data-hi="AI शिक्षण सहायक">AI Learning Assistant</h2>
+      <p class="form-subtitle" data-en="Speak, upload, or ask — in Hindi or English." data-hi="बोलें, अपलोड करें, या पूछें — हिंदी या अंग्रेज़ी में।">Speak, upload, or ask — in Hindi or English.</p>
+
+      <div class="tools-grid">
+        <div class="tool-card" onclick="activateTool('voice')">
+          <div class="tool-icon">🎤</div>
+          <div class="tool-name" data-en="Voice Input" data-hi="आवाज़ इनपुट">Voice Input</div>
+          <div class="tool-desc" data-en="Speak in Hindi or English" data-hi="हिंदी या अंग्रेज़ी में बोलें">Speak in Hindi or English</div>
+        </div>
+        <div class="tool-card" onclick="activateTool('image')">
+          <div class="tool-icon">📷</div>
+          <div class="tool-name" data-en="Upload Image" data-hi="छवि अपलोड">Upload Image</div>
+          <div class="tool-desc" data-en="Ask questions about images" data-hi="छवियों के बारे में पूछें">Ask questions about images</div>
+        </div>
+        <div class="tool-card" onclick="activateTool('youtube')">
+          <div class="tool-icon">▶️</div>
+          <div class="tool-name">YouTube Link</div>
+          <div class="tool-desc" data-en="Get simplified Hindi explanation" data-hi="सरल हिंदी में व्याख्या पाएं">Get simplified Hindi explanation</div>
+        </div>
+        <div class="tool-card" onclick="activateTool('text')">
+          <div class="tool-icon">📝</div>
+          <div class="tool-name" data-en="Paste Text / Ask" data-hi="टेक्स्ट पेस्ट / पूछें">Paste Text / Ask</div>
+          <div class="tool-desc" data-en="AI answers any question" data-hi="AI किसी भी सवाल का जवाब देगा">AI answers any question</div>
+        </div>
+      </div>
+
+      <!-- Voice Tool -->
+      <div id="tool-voice" style="display:none;text-align:center;">
+        <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">🎤</button>
+        <p style="font-size:0.85rem;color:var(--text-light);" id="voice-status" data-en="Tap the mic to speak" data-hi="बोलने के लिए माइक दबाएं">Tap the mic to speak</p>
+        <div id="voice-result" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Image Tool -->
+      <div id="tool-image" style="display:none;">
+        <input type="file" id="img-upload" accept="image/*" style="display:none;" onchange="handleImageUpload(event)"/>
+        <button class="btn-pink" style="width:100%;margin-bottom:12px;" onclick="document.getElementById('img-upload').click()">📷 Choose Image</button>
+        <div id="img-preview" style="margin-bottom:12px;"></div>
+        <input class="auth-input" type="text" id="img-question" placeholder="Ask a question about this image..."/>
+        <button class="btn-primary" style="width:100%;" onclick="askAboutImage()">Ask AI →</button>
+      </div>
+
+      <!-- YouTube Tool -->
+      <div id="tool-youtube" style="display:none;">
+        <div class="field">
+          <label data-en="Paste YouTube URL:" data-hi="YouTube URL पेस्ट करें:">Paste YouTube URL:</label>
+          <input class="auth-input" type="url" id="yt-url" placeholder="https://youtube.com/watch?v=..."/>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="analyzeYT()">
+          <span data-en="Explain in my language →" data-hi="मेरी भाषा में समझाएं →">Explain in my language →</span>
+        </button>
+      </div>
+
+      <!-- Text Tool -->
+      <div id="tool-text" style="display:none;">
+        <div class="field">
+          <label data-en="Your question:" data-hi="आपका प्रश्न:">Your question:</label>
+          <textarea class="auth-input" id="text-q" rows="4" placeholder="Type or paste text, then ask anything..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="askText()">
+          <span data-en="Get AI Answer →" data-hi="AI उत्तर पाएं →">Get AI Answer →</span>
+        </button>
+      </div>
+
+      <!-- AI Response Area -->
+      <div id="ai-response-area" style="margin-top:16px;"></div>
+
+      <div class="btn-row" style="margin-top:24px;">
+        <button class="btn-secondary" onclick="goTo('screen-result')">← Results</button>
+        <button class="btn-primary" onclick="goTo('screen-welcome')">Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ SCRIPT ════════════════════════ -->
+<script>
+// ── STATE ──────────────────────────────────────────────────
+const state = {
+  lang: 'en',
+  category: '',
+  stream: '',
+  chapter: '',
+  quiz: [],
+  answers: [],
+  currentQ: 0,
+  score: 0,
+  userName: 'Student',
+  imageData: null,
+};
+
+// ── QUESTION BANKS ─────────────────────────────────────────
+const QB = {
+  en: {
+    'ml': [
+      { q:'What does the "M" in ML stand for?', opts:['Manual','Machine','Model','Memory'], ans:1 },
+      { q:'Which algorithm is used for classification?', opts:['K-Means','Linear Regression','Decision Tree','PCA'], ans:2 },
+      { q:'What is overfitting in ML?', opts:['Model too simple','Model memorises training data','Model ignores features','Model crashes'], ans:1 },
+      { q:'Which is a supervised learning task?', opts:['Clustering','Spam detection','Dimensionality reduction','Topic modelling'], ans:1 },
+      { q:'What is a training dataset?', opts:['Data used to evaluate model','Data used to train model','Raw unprocessed data','Data for deployment'], ans:1 },
+    ],
+    'dsa': [
+      { q:'Which data structure uses LIFO?', opts:['Queue','Stack','Linked List','Tree'], ans:1 },
+      { q:'What is the time complexity of binary search?', opts:['O(n)','O(n²)','O(log n)','O(1)'], ans:2 },
+      { q:'What does BFS stand for?', opts:['Binary First Search','Breadth First Search','Best First Search','Block First Search'], ans:1 },
+      { q:'Which sorting algorithm has worst case O(n²)?', opts:['Merge Sort','Heap Sort','Quick Sort','Counting Sort'], ans:2 },
+      { q:'A linked list node contains?', opts:['Only data','Only pointer','Data and pointer','Key and value'], ans:2 },
+    ],
+    'networking': [
+      { q:'What does IP stand for?', opts:['Internet Protocol','Internal Process','Interface Port','Input Protocol'], ans:0 },
+      { q:'Which layer handles routing in OSI model?', opts:['Transport','Data Link','Network','Application'], ans:2 },
+      { q:'What port does HTTPS use?', opts:['80','21','443','25'], ans:2 },
+      { q:'What is a firewall?', opts:['Network cable','Security system','Router type','IP address'], ans:1 },
+      { q:'DNS converts?', opts:['IP to MAC','Domain to IP','IP to port','Port to protocol'], ans:1 },
+    ],
+    'pentest': [
+      { q:'What is a vulnerability scan?', opts:['Fixing bugs','Identifying security weaknesses','Encrypting data','Backing up files'], ans:1 },
+      { q:'Which tool is used for port scanning?', opts:['Wireshark','Nmap','Burp Suite','Metasploit'], ans:1 },
+      { q:'What is social engineering?', opts:['Coding attack','Manipulating humans','Network attack','SQL attack'], ans:1 },
+      { q:'XSS stands for?', opts:['Extra Style Sheet','Cross Site Scripting','External System Script','XML Site Script'], ans:1 },
+      { q:'What is a zero-day exploit?', opts:['Old known bug','Unknown vulnerability','Test attack','DoS attack'], ans:1 },
+    ],
+    'units-measurements': [
+      { q:'SI unit of electric current is?', opts:['Volt','Ampere','Watt','Ohm'], ans:1 },
+      { q:'Which instrument measures mass?', opts:['Thermometer','Spring balance','Physical balance','Hydrometer'], ans:2 },
+      { q:'Dimensional formula of velocity is?', opts:['[M L T⁻¹]','[L T⁻¹]','[M L T⁻²]','[L² T⁻¹]'], ans:1 },
+      { q:'1 Angstrom = ?', opts:['10⁻⁶ m','10⁻⁸ m','10⁻¹⁰ m','10⁻¹² m'], ans:2 },
+      { q:'Least count of a vernier calliper is?', opts:['0.1 mm','0.01 mm','1 mm','0.001 mm'], ans:1 },
+    ],
+    'laws-of-motion': [
+      { q:"Newton's first law is also known as?", opts:['Law of acceleration','Law of inertia','Law of action','Law of gravity'], ans:1 },
+      { q:'Unit of force in SI system?', opts:['Joule','Watt','Newton','Pascal'], ans:2 },
+      { q:'Which law gives F = ma?', opts:['First law','Second law','Third law','Law of gravitation'], ans:1 },
+      { q:'Momentum = ?', opts:['mass × velocity','force × time','mass × acceleration','energy / velocity'], ans:0 },
+      { q:'Impulse is equal to?', opts:['Change in momentum','Change in energy','Change in velocity','Change in force'], ans:0 },
+    ],
+    'cell': [
+      { q:'Who discovered the cell?', opts:['Darwin','Hooke','Pasteur','Mendel'], ans:1 },
+      { q:'Powerhouse of the cell is?', opts:['Nucleus','Ribosome','Mitochondria','Golgi body'], ans:2 },
+      { q:'Cell membrane is made of?', opts:['Protein only','Lipid only','Lipid bilayer + protein','Carbohydrate'], ans:2 },
+      { q:'Which organelle synthesises protein?', opts:['Mitochondria','Lysosome','Ribosome','Vacuole'], ans:2 },
+      { q:'Plant cells differ from animal cells by having?', opts:['Mitochondria','Cell wall','Ribosome','Nucleus'], ans:1 },
+    ],
+    'plant-kingdom': [
+      { q:'Bryophytes are also called?', opts:['Tracheophytes','Amphibians of plant world','Gymnosperms','Pteridophytes'], ans:1 },
+      { q:'Which group has vascular tissue but no seeds?', opts:['Bryophytes','Pteridophytes','Gymnosperms','Angiosperms'], ans:1 },
+      { q:'Algae belongs to which division?', opts:['Bryophyta','Thallophyta','Pteridophyta','Spermatophyta'], ans:1 },
+      { q:'Lichen is a symbiosis between?', opts:['Algae+moss','Fungi+algae','Bacteria+fungi','Moss+fern'], ans:1 },
+      { q:'Angiosperms are plants with?', opts:['Naked seeds','Enclosed seeds','No seeds','Spores'], ans:1 },
+    ],
+    'electrostatics': [
+      { q:"Coulomb's law states force is?", opts:['Directly proportional to distance','Inversely proportional to r²','Directly proportional to r','Independent of charge'], ans:1 },
+      { q:'Unit of electric charge is?', opts:['Ampere','Volt','Coulomb','Farad'], ans:2 },
+      { q:'Electric field lines start from?', opts:['Negative charge','Positive charge','Neutral point','Infinity'], ans:1 },
+      { q:'Capacitance is stored in?', opts:['Inductor','Resistor','Capacitor','Transistor'], ans:2 },
+      { q:'Dielectric is a?', opts:['Conductor','Semiconductor','Insulator','Superconductor'], ans:2 },
+    ],
+    'ray-optics': [
+      { q:'Snell\'s law relates?', opts:['Mass and velocity','Angles of incidence and refraction','Force and acceleration','Charge and field'], ans:1 },
+      { q:'A concave mirror forms a real image when object is?', opts:['At F','Between F and P','Beyond C','Between F and C'], ans:2 },
+      { q:'Total internal reflection occurs when angle > ?', opts:['Brewster angle','Critical angle','Refraction angle','Incidence angle'], ans:1 },
+      { q:'Power of a lens unit is?', opts:['Metre','Dioptre','Candela','Lux'], ans:1 },
+      { q:'A convex lens is also called?', opts:['Diverging lens','Converging lens','Plane lens','Concave lens'], ans:1 },
+    ],
+    'inheritance': [
+      { q:'Genetics was founded by?', opts:['Darwin','Mendel','Watson','Morgan'], ans:1 },
+      { q:'What is a genotype?', opts:['Physical appearance','Genetic makeup','Chromosome number','Gene mutation'], ans:1 },
+      { q:'Dominant allele is represented by?', opts:['Lowercase letter','Uppercase letter','Number','Symbol'], ans:1 },
+      { q:'Law of segregation states?', opts:['Genes assort independently','Allele pairs separate during gamete formation','Genes never change','Mutations are random'], ans:1 },
+      { q:'XY chromosome combination is?', opts:['Female','Male','Both','Neither'], ans:1 },
+    ],
+    'human-reproduction': [
+      { q:'Female reproductive organ producing eggs is?', opts:['Uterus','Ovary','Fallopian tube','Cervix'], ans:1 },
+      { q:'Fertilisation in humans occurs in?', opts:['Uterus','Ovary','Fallopian tube','Vagina'], ans:2 },
+      { q:'Gestation period in humans is approximately?', opts:['6 months','9 months','12 months','3 months'], ans:1 },
+      { q:'Hormone responsible for puberty in males?', opts:['Oestrogen','Progesterone','Testosterone','FSH'], ans:2 },
+      { q:'Placenta connects?', opts:['Mother and father','Foetus and mother','Two ovaries','Uterus and vagina'], ans:1 },
+    ],
+    'life-processes': [
+      { q:'Which gas is released during photosynthesis?', opts:['CO2','N2','O2','H2'], ans:2 },
+      { q:'Digestion of fats occurs in?', opts:['Stomach','Liver','Small intestine','Large intestine'], ans:2 },
+      { q:'Haemoglobin carries?', opts:['Glucose','Oxygen','Carbon dioxide','Enzymes'], ans:1 },
+      { q:'Kidney filters?', opts:['Blood','Lymph','Bile','Saliva'], ans:0 },
+      { q:'Which is an autotroph?', opts:['Lion','Mushroom','Grass','Human'], ans:2 },
+    ],
+    'control-coordination': [
+      { q:'Neurons are cells of?', opts:['Muscles','Nervous system','Blood','Bones'], ans:1 },
+      { q:'Reflex arc is controlled by?', opts:['Brain','Spinal cord','Kidney','Heart'], ans:1 },
+      { q:'Insulin is secreted by?', opts:['Thyroid','Adrenal gland','Pancreas','Pituitary'], ans:2 },
+      { q:'Which is NOT a plant hormone?', opts:['Auxin','Cytokinin','Gibberellin','Insulin'], ans:3 },
+      { q:'Synapse is the gap between?', opts:['Two muscles','Two neurons','Neuron and muscle','Blood and neuron'], ans:1 },
+    ],
+    'reflection-refraction': [
+      { q:'Angle of incidence equals angle of reflection — this is?', opts:['Snell\'s law','Law of reflection','Refraction law','Dispersion'], ans:1 },
+      { q:'A concave mirror has focal length?', opts:['Negative','Positive','Zero','Infinite'], ans:0 },
+      { q:'When light goes from glass to air, it bends?', opts:['Towards normal','Away from normal','Does not bend','Reflects fully'], ans:1 },
+      { q:'Refractive index = ?', opts:['speed in medium / c','c / speed in medium','wavelength / frequency','frequency × wavelength'], ans:1 },
+      { q:'Real image formed by a convex mirror?', opts:['Always','Never','Sometimes','Only at infinity'], ans:1 },
+    ],
+    'human-eye': [
+      { q:'The retina contains?', opts:['Lens','Rods and cones','Cornea','Iris'], ans:1 },
+      { q:'Myopia is corrected by?', opts:['Convex lens','Concave lens','Bifocal lens','Cylindrical lens'], ans:1 },
+      { q:'Rainbow is caused by?', opts:['Reflection only','Refraction only','Dispersion of light','Absorption'], ans:2 },
+      { q:'Power of accommodation means?', opts:['Colour vision','Ability to change focal length','Night vision','Peripheral vision'], ans:1 },
+      { q:'Scattering of light explains?', opts:['Green colour of leaves','Blue colour of sky','Red colour of blood','Yellow colour of sun'], ans:1 },
+    ],
+  },
+  hi: {
+    'ml': [
+      { q:'ML में "M" का क्या अर्थ है?', opts:['Manual','Machine','Model','Memory'], ans:1 },
+      { q:'Classification के लिए कौन सा algorithm उपयोग होता है?', opts:['K-Means','Linear Regression','Decision Tree','PCA'], ans:2 },
+      { q:'Overfitting क्या है?', opts:['Model बहुत सरल है','Model training data याद कर लेता है','Model features को नज़रअंदाज़ करता है','Model crash हो जाता है'], ans:1 },
+      { q:'Supervised learning का उदाहरण क्या है?', opts:['Clustering','Spam detection','Dimensionality reduction','Topic modelling'], ans:1 },
+      { q:'Training dataset क्या होता है?', opts:['Model evaluate करने का data','Model train करने का data','Raw data','Deploy करने का data'], ans:1 },
+    ],
+    'dsa': [
+      { q:'कौन सी data structure LIFO उपयोग करती है?', opts:['Queue','Stack','Linked List','Tree'], ans:1 },
+      { q:'Binary search की time complexity क्या है?', opts:['O(n)','O(n²)','O(log n)','O(1)'], ans:2 },
+      { q:'BFS का पूरा नाम क्या है?', opts:['Binary First Search','Breadth First Search','Best First Search','Block First Search'], ans:1 },
+      { q:'Worst case O(n²) किस sorting में है?', opts:['Merge Sort','Heap Sort','Quick Sort','Counting Sort'], ans:2 },
+      { q:'Linked list के node में क्या होता है?', opts:['केवल data','केवल pointer','Data और pointer','Key और value'], ans:2 },
+    ],
+    'units-measurements': [
+      { q:'विद्युत धारा की SI इकाई क्या है?', opts:['Volt','Ampere','Watt','Ohm'], ans:1 },
+      { q:'द्रव्यमान मापने का यंत्र कौन सा है?', opts:['Thermometer','Spring balance','Physical balance','Hydrometer'], ans:2 },
+      { q:'वेग का dimensional formula क्या है?', opts:['[M L T⁻¹]','[L T⁻¹]','[M L T⁻²]','[L² T⁻¹]'], ans:1 },
+      { q:'1 Angstrom = ?', opts:['10⁻⁶ m','10⁻⁸ m','10⁻¹⁰ m','10⁻¹² m'], ans:2 },
+      { q:'Vernier calliper का least count क्या है?', opts:['0.1 mm','0.01 mm','1 mm','0.001 mm'], ans:1 },
+    ],
+    'life-processes': [
+      { q:'प्रकाश संश्लेषण में कौन सी गैस निकलती है?', opts:['CO2','N2','O2','H2'], ans:2 },
+      { q:'वसा का पाचन कहाँ होता है?', opts:['आमाशय','यकृत','छोटी आंत','बड़ी आंत'], ans:2 },
+      { q:'हीमोग्लोबिन क्या ले जाता है?', opts:['Glucose','Oxygen','Carbon dioxide','Enzymes'], ans:1 },
+      { q:'गुर्दा क्या छानता है?', opts:['रक्त','लसीका','पित्त','लार'], ans:0 },
+      { q:'स्वपोषी का उदाहरण कौन सा है?', opts:['शेर','मशरूम','घास','मनुष्य'], ans:2 },
+    ],
+  }
+};
+
+// Fallback for missing Hindi questions
+function getQuiz(lang, chapter) {
+  if (QB[lang] && QB[lang][chapter]) return QB[lang][chapter];
+  if (QB['en'][chapter]) return QB['en'][chapter];
+  return QB['en']['ml']; // ultimate fallback
+}
+
+// ── NAVIGATION ─────────────────────────────────────────────
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  applyLang();
+}
+
+// ── LANG ───────────────────────────────────────────────────
+function setLang(lang) {
+  state.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  applyLang();
+}
+
+function applyLang() {
+  const l = state.lang;
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = l === 'hi' ? (el.dataset.hi || el.dataset.en) : el.dataset.en;
+  });
+}
+
+function confirmLang() {
+  const sel = document.querySelector('input[name="lang"]:checked');
+  if (!sel) { showToast('Please choose a language / भाषा चुनें'); return; }
+  state.lang = sel.value;
+  document.querySelectorAll('.lang-btn').forEach((b,i) => {
+    b.classList.toggle('active', (i===0 && sel.value==='en') || (i===1 && sel.value==='hi'));
+  });
+  applyLang();
+  goTo('screen-category');
+}
+
+// ── AUTH ───────────────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t,i) => t.classList.toggle('active', (i===0 && tab==='login')||(i===1 && tab==='signup')));
+  document.getElementById('login-form').style.display = tab==='login'?'block':'none';
+  document.getElementById('signup-form').style.display = tab==='signup'?'block':'none';
+}
+
+function doAuth() {
+  if (document.getElementById('signup-form').style.display !== 'none') {
+    const name = document.getElementById('signup-name').value.trim();
+    if (name) state.userName = name;
+  }
+  goTo('screen-language');
+}
+
+// ── OPTION CARDS ───────────────────────────────────────────
+function selectOption(el, name, val) {
+  document.querySelectorAll(`input[name="${name}"]`).forEach(i => i.closest('.option-card').classList.remove('selected'));
+  el.classList.add('selected');
+  if (name === 'category') state.category = val;
+  if (name === 'lang') state.lang = val;
+}
+
+// ── CATEGORY SUBS ──────────────────────────────────────────
+function showSubCat(cat) {
+  ['sub-ug','sub-hs','sub-10'].forEach(id => document.getElementById(id).style.display = 'none');
+  if (cat === 'ug') { document.getElementById('sub-ug').style.display = 'block'; watchUGSel(); }
+  if (cat === 'hs') document.getElementById('sub-hs').style.display = 'block';
+  if (cat === '10') document.getElementById('sub-10').style.display = 'block';
+}
+
+function watchUGSel() {
+  document.getElementById('sel-ug').onchange = function() {
+    state.stream = this.value;
+    const courseDiv = document.getElementById('sub-ug-course');
+    const sel = document.getElementById('sel-ug-course');
+    if (!this.value) { courseDiv.style.display='none'; return; }
+    sel.innerHTML = '<option value="">-- Choose --</option>';
+    const courses = this.value === 'cse-aiml'
+      ? [{v:'ml',l:'Machine Learning'},{v:'dsa',l:'DSA'}]
+      : [{v:'networking',l:'Networking & Security'},{v:'pentest',l:'Penetration Testing'}];
+    courses.forEach(c => sel.innerHTML += `<option value="${c.v}">${c.l}</option>`);
+    courseDiv.style.display = 'block';
+    sel.onchange = () => state.chapter = sel.value;
+  };
+}
+
+function loadHSSubject(cls) {
+  state.stream = cls;
+  document.getElementById('sub-hs-sub').style.display = cls ? 'block' : 'none';
+  document.getElementById('sub-hs-ch').style.display = 'none';
+  document.getElementById('sel-hs-sub').value = '';
+}
+
+function loadHSChapter(sub) {
+  const chMap = {
+    '11-physics': [{v:'units-measurements',l:'Units & Measurements'},{v:'laws-of-motion',l:'Laws of Motion'}],
+    '11-biology': [{v:'cell',l:'Cell: The Unit of Life'},{v:'plant-kingdom',l:'Plant Kingdom'}],
+    '12-physics': [{v:'electrostatics',l:'Electrostatics'},{v:'ray-optics',l:'Ray Optics & Optical Instruments'}],
+    '12-biology': [{v:'inheritance',l:'Basics of Inheritance'},{v:'human-reproduction',l:'Human Reproduction'}],
+  };
+  const cls = document.getElementById('sel-hs-class').value;
+  const key = `${cls}-${sub}`;
+  const chs = chMap[key] || [];
+  const sel = document.getElementById('sel-hs-ch');
+  sel.innerHTML = '<option value="">-- Choose chapter --</option>';
+  chs.forEach(c => sel.innerHTML += `<option value="${c.v}">${c.l}</option>`);
+  document.getElementById('sub-hs-ch').style.display = chs.length ? 'block' : 'none';
+  sel.onchange = () => state.chapter = sel.value;
+}
+
+function load10Chapter(sub) {
+  const chMap = {
+    physics: [{v:'reflection-refraction',l:'Reflection & Refraction'},{v:'human-eye',l:'Human Eye & Colourful World'}],
+    biology: [{v:'life-processes',l:'Life Processes'},{v:'control-coordination',l:'Control and Coordination'}],
+  };
+  const chs = chMap[sub] || [];
+  const sel = document.getElementById('sel-10-ch');
+  sel.innerHTML = '<option value="">-- Choose chapter --</option>';
+  chs.forEach(c => sel.innerHTML += `<option value="${c.v}">${c.l}</option>`);
+  document.getElementById('sub-10-ch').style.display = chs.length ? 'block' : 'none';
+  sel.onchange = () => state.chapter = sel.value;
+}
+
+// ── GO TO QUIZ ─────────────────────────────────────────────
+function goToQuiz() {
+  if (!state.chapter) { showToast('Please complete all selections'); return; }
+  state.quiz = getQuiz(state.lang, state.chapter);
+  state.answers = new Array(state.quiz.length).fill(null);
+  state.currentQ = 0;
+  renderQuiz();
+  goTo('screen-quiz');
+}
+
+function renderQuiz() {
+  const q = state.quiz[state.currentQ];
+  const total = state.quiz.length;
+
+  // Dots
+  document.getElementById('quiz-dots').innerHTML = state.quiz.map((_,i) => {
+    let cls = i < state.currentQ ? 'done' : (i === state.currentQ ? 'current' : '');
+    return `<div class="quiz-dot ${cls}"></div>`;
+  }).join('');
+
+  document.getElementById('quiz-step-label').textContent = `Question ${state.currentQ+1} of ${total}`;
+  document.getElementById('quiz-prev-btn').style.display = state.currentQ > 0 ? 'block' : 'none';
+  document.getElementById('quiz-next-btn').textContent = state.currentQ < total-1 ? 'Next →' : 'Submit Quiz →';
+
+  const letters = ['A','B','C','D'];
+  document.getElementById('quiz-body').innerHTML = `
+    <div class="question-text">${state.currentQ+1}. ${q.q}</div>
+    <div class="options-list">
+      ${q.opts.map((opt,i) => `
+        <button class="quiz-option ${state.answers[state.currentQ]===i?'selected':''}"
+          onclick="selectAnswer(${i})">
+          <span class="opt-letter">${letters[i]}</span>${opt}
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function selectAnswer(idx) {
+  state.answers[state.currentQ] = idx;
+  document.querySelectorAll('.quiz-option').forEach((b,i) => b.classList.toggle('selected', i===idx));
+  document.querySelector(`.quiz-option:nth-child(${idx+1}) .opt-letter`).style.background = 'var(--olive)';
+}
+
+function quizNext() {
+  if (state.answers[state.currentQ] === null) { showToast('Please select an answer'); return; }
+  if (state.currentQ < state.quiz.length-1) {
+    state.currentQ++;
+    renderQuiz();
+  } else {
+    submitQuiz();
+  }
+}
+
+function quizPrev() {
+  if (state.currentQ > 0) { state.currentQ--; renderQuiz(); }
+}
+
+function submitQuiz() {
+  state.score = state.answers.reduce((s,a,i) => s + (a === state.quiz[i].ans ? 1 : 0), 0);
+  showResult();
+}
+
+// ── RESULTS ────────────────────────────────────────────────
+function showResult() {
+  goTo('screen-result');
+  const total = state.quiz.length;
+  const pct = Math.round((state.score/total)*100);
+
+  document.getElementById('score-display').textContent = `${state.score}/${total}`;
+
+  // Conic gradient
+  const deg = Math.round((state.score/total)*360);
+  document.getElementById('result-circle').style.background =
+    `conic-gradient(var(--olive) ${deg}deg, var(--peach) ${deg}deg)`;
+
+  const levels = [
+    {min:80, title:'🌟 Excellent!', tag: state.lang==='hi' ? 'आप बहुत अच्छे हैं!' : 'You have a strong foundation!'},
+    {min:60, title:'👍 Good Job!', tag: state.lang==='hi' ? 'आप सही रास्ते पर हैं।' : 'You are on the right track.'},
+    {min:40, title:'📖 Keep Going!', tag: state.lang==='hi' ? 'थोड़ा और अभ्यास करें।' : 'A bit more practice needed.'},
+    {min:0,  title:'💪 Let\'s Start!', tag: state.lang==='hi' ? 'नींव मज़बूत करें।' : 'Let\'s build your foundation.'},
+  ];
+  const level = levels.find(l => pct >= l.min);
+  document.getElementById('result-title').textContent = level.title;
+  document.getElementById('result-tagline').textContent = level.tag;
+
+  // Generate study plan with AI
+  generateStudyPlan(pct);
+}
+
+async function generateStudyPlan(pct) {
+  document.getElementById('plan-loading').style.display = 'flex';
+  document.getElementById('plan-content').style.display = 'none';
+
+  const lang = state.lang === 'hi' ? 'Hindi' : 'English';
+  const chapterName = state.chapter.replace(/-/g,' ');
+  const prompt = `You are a helpful educational AI. A student scored ${state.score}/${state.quiz.length} (${pct}%) on a quiz about "${chapterName}". Create a personalised study plan in ${lang}. Be concise. Structure your response as JSON with these fields: { "assessment": "1-2 sentence assessment of student level", "startingPoint": "what topic to start from", "weekPlan": ["Day 1: ...", "Day 2: ...", "Day 3: ..."], "resources": ["resource 1", "resource 2"], "encouragement": "1 motivational sentence" }. Return ONLY valid JSON, no markdown.`;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await resp.json();
+    let text = data.content.map(c => c.text||'').join('');
+    text = text.replace(/```json|```/g,'').trim();
+    const plan = JSON.parse(text);
+    renderPlan(plan);
+  } catch(e) {
+    renderPlanFallback(pct);
+  }
+}
+
+function renderPlan(plan) {
+  document.getElementById('plan-loading').style.display = 'none';
+  const pc = document.getElementById('plan-content');
+  pc.style.display = 'block';
+  pc.innerHTML = `
+    <div class="plan-section">
+      <h4>📊 ${state.lang==='hi'?'मूल्यांकन':'Assessment'}</h4>
+      <p>${plan.assessment}</p>
+    </div>
+    <div class="plan-section">
+      <h4>🚀 ${state.lang==='hi'?'शुरुआत करें':'Starting Point'}</h4>
+      <p>${plan.startingPoint}</p>
+    </div>
+    <div class="plan-section">
+      <h4>📅 ${state.lang==='hi'?'3 दिन की योजना':'3-Day Plan'}</h4>
+      ${(plan.weekPlan||[]).map(d=>`<p>• ${d}</p>`).join('')}
+    </div>
+    <div class="plan-section">
+      <h4>📚 ${state.lang==='hi'?'संसाधन':'Resources'}</h4>
+      <div class="tag-list">${(plan.resources||[]).map(r=>`<span class="tag">${r}</span>`).join('')}</div>
+    </div>
+    <div class="ai-bubble" style="margin-top:16px;">💫 ${plan.encouragement}</div>
+  `;
+}
+
+function renderPlanFallback(pct) {
+  document.getElementById('plan-loading').style.display = 'none';
+  const pc = document.getElementById('plan-content');
+  pc.style.display = 'block';
+  const hi = state.lang === 'hi';
+  pc.innerHTML = `
+    <div class="plan-section">
+      <h4>📊 ${hi?'मूल्यांकन':'Assessment'}</h4>
+      <p>${pct>=60 ? (hi?'आपको विषय की अच्छी समझ है।':'You have a good understanding of this topic.') : (hi?'आपको अधिक अभ्यास की आवश्यकता है।':'You need more practice on this topic.')}</p>
+    </div>
+    <div class="plan-section">
+      <h4>📅 ${hi?'अध्ययन योजना':'Study Plan'}</h4>
+      <p>• ${hi?'दिन 1: बुनियादी अवधारणाओं की समीक्षा करें':'Day 1: Review basic concepts'}</p>
+      <p>• ${hi?'दिन 2: अभ्यास प्रश्न हल करें':'Day 2: Solve practice questions'}</p>
+      <p>• ${hi?'दिन 3: पिछले वर्ष के प्रश्न':'Day 3: Previous year questions'}</p>
+    </div>
+    <div class="ai-bubble">${hi?'🌸 हर दिन थोड़ा-थोड़ा पढ़ें — सफलता ज़रूर मिलेगी!':'🌸 Small consistent steps lead to big success!'}</div>
+  `;
+}
+
+// ── TOOLS SCREEN ───────────────────────────────────────────
+function activateTool(tool) {
+  ['voice','image','youtube','text'].forEach(t => {
+    document.getElementById(`tool-${t}`).style.display = t===tool ? 'block' : 'none';
+  });
+  document.getElementById('ai-response-area').innerHTML = '';
+}
+
+// Voice
+let recognition;
+function toggleVoice() {
+  const btn = document.getElementById('voiceBtn');
+  const status = document.getElementById('voice-status');
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) { showToast('Speech recognition not supported in this browser'); return; }
+  if (!recognition) {
+    recognition = new SpeechRec();
+    recognition.lang = state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.onresult = e => {
+      const transcript = e.results[0][0].transcript;
+      document.getElementById('voice-result').innerHTML = `<div class="ai-bubble" style="margin-top:8px;">🎤 "${transcript}"</div>`;
+      btn.classList.remove('listening');
+      status.textContent = state.lang==='hi' ? 'पहचाना गया! AI उत्तर दे रहा है...' : 'Recognised! Getting AI answer...';
+      getAIAnswer(transcript);
+    };
+    recognition.onerror = () => { btn.classList.remove('listening'); status.textContent = 'Error. Try again.'; };
+    recognition.onend = () => btn.classList.remove('listening');
+  }
+  btn.classList.add('listening');
+  status.textContent = state.lang==='hi' ? '🔴 सुन रहे हैं... बोलें' : '🔴 Listening... speak now';
+  recognition.lang = state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+  recognition.start();
+}
+
+// Image upload
+function handleImageUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = r => {
+    state.imageData = r.result.split(',')[1];
+    document.getElementById('img-preview').innerHTML = `<img src="${r.result}" style="max-width:100%;border-radius:12px;border:2px solid var(--peach);"/>`;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function askAboutImage() {
+  const q = document.getElementById('img-question').value.trim();
+  if (!state.imageData) { showToast('Please upload an image first'); return; }
+  if (!q) { showToast('Please type a question'); return; }
+  showAILoading();
+  const lang = state.lang === 'hi' ? 'Hindi' : 'English';
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: [
+            { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: state.imageData } },
+            { type: 'text', text: `Answer in ${lang}: ${q}` }
+          ]
+        }]
+      })
+    });
+    const data = await resp.json();
+    showAIResponse(data.content.map(c=>c.text||'').join(''));
+  } catch(e) { showAIResponse('Sorry, could not get a response. Please try again.'); }
+}
+
+async function analyzeYT() {
+  const url = document.getElementById('yt-url').value.trim();
+  if (!url) { showToast('Please enter a YouTube URL'); return; }
+  showAILoading();
+  const lang = state.lang === 'hi' ? 'Hindi' : 'English';
+  await getAIAnswer(`I shared a YouTube video: ${url}. Please explain what this video is likely about based on the URL, and provide a simplified educational explanation of the topic in ${lang} that a student can understand.`);
+}
+
+async function askText() {
+  const q = document.getElementById('text-q').value.trim();
+  if (!q) { showToast('Please type your question'); return; }
+  showAILoading();
+  await getAIAnswer(q);
+}
+
+async function getAIAnswer(prompt) {
+  const lang = state.lang === 'hi' ? 'Hindi' : 'English';
+  showAILoading();
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `You are a helpful educational assistant. Answer in ${lang} in a clear, student-friendly way. Keep it concise and educational. Question: ${prompt}`
+        }]
+      })
+    });
+    const data = await resp.json();
+    showAIResponse(data.content.map(c=>c.text||'').join(''));
+  } catch(e) {
+    showAIResponse(lang==='Hindi' ? 'माफ़ करें, उत्तर नहीं मिल सका। कृपया दोबारा प्रयास करें।' : 'Sorry, could not get a response. Please try again.');
+  }
+}
+
+function showAILoading() {
+  document.getElementById('ai-response-area').innerHTML = `<div class="loading-dots" style="margin-top:20px;"><span></span><span></span><span></span></div>`;
+}
+
+function showAIResponse(text) {
+  document.getElementById('ai-response-area').innerHTML = `<div class="ai-bubble">${text.replace(/\n/g,'<br/>')}</div>`;
+}
+
+// ── TOAST ──────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display='none', 2800);
+}
+
+// ── INIT ───────────────────────────────────────────────────
+applyLang();
+</script>
+</body>
+</html>
